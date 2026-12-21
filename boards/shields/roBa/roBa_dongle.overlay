@@ -1,0 +1,19 @@
+#include "roBa.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    mock_kscan: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
+
+/* Disable unused physical matrix kscan on dongle */
+&kscan0 {
+    status = "disabled";
+};
