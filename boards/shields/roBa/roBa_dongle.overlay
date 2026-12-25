@@ -14,6 +14,10 @@
         events = <0>;
     };
 
+    nemu_link_split {
+        compatible = "sekigon,nemu-link-radio";
+    };
+
     split_inputs {
         #address-cells = <1>;
         #size-cells = <0>;
@@ -42,7 +46,6 @@
     kscan = <&mock_kscan>;
 };
 
-/* Disable unused physical matrix kscan on dongle */
 &kscan0 {
     status = "disabled";
 };
