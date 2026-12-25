@@ -1,14 +1,40 @@
 manifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
     - name: badjeff
       url-base: https://github.com/badjeff
   projects:
     - name: zmk
-      remote: zmkfirmware
-      revision: v0.3-branch
+      url: https://github.com/sekigon-gonnoc/zmk
+      revision: v0.4+nemu-link
       import: app/west.yml
+    - name: zmk-feature-nemu-link
+      url: https://github.com/sekigon-gonnoc/zmk-feature-nemu-link
+      revision: zmk-v0.4
+      import: config/west.yml
+    - name: zmk-feature-dynamic-settings
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-settings
+      revision: main
+    - name: zmk-feature-dynamic-combo
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-combo
+      revision: main
+    - name: zmk-feature-dynamic-encoder
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-encoder
+      revision: main
+    - name: zmk-feature-dynamic-macro
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-macro
+      revision: main
+    - name: zmk-feature-dynamic-tap-dance
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-tap-dance
+      revision: main
+    - name: zmk-feature-dynamic-input-processor
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-input-processor
+      revision: main
+    - name: zmk-feature-dynamic-ble-profile
+      url: https://github.com/sekigon-gonnoc/zmk-feature-dynamic-ble-profile
+      revision: main
+    - name: zmk-feature-nemu-link-scan
+      url: https://github.com/sekigon-gonnoc/zmk-feature-nemu-link-scan
+      revision: main
     - name: zmk-pmw3610-driver
       remote: badjeff
       revision: main
