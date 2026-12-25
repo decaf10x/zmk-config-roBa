@@ -1,14 +1,39 @@
 #include "roBa.dtsi"
 
+&code_partition {
+    reg = <0x00027000 0x000c4000>;
+};
+
+&flash0 {
+    partitions {
+        nemu_link_key_partition: partition@eb000 {
+            label = "nemu_link_key";
+            reg = <0x000eb000 0x00001000>;
+        };
+    };
+};
+
+/ {
+    nemu_link_split {
+        compatible = "sekigon,nemu-link-radio";
+    };
+
+    nemu_link {
+        compatible = "sekigon,nemu-link";
+        source-0-switch-positions = <0 1>; /* 左手側: Q + W */
+        source-1-switch-positions = <8 9>; /* 右手側: O + P */
+    };
+};
+
 &kscan0 {
-        col-gpios
-            = <&xiao_d 10 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 9 GPIO_ACTIVE_HIGH> 
-            , <&xiao_d 8 GPIO_ACTIVE_HIGH> 
-            , <&xiao_d 7 GPIO_ACTIVE_HIGH> 
-            , <&gpio0 10 GPIO_ACTIVE_HIGH>
-            , <&gpio0 9 GPIO_ACTIVE_HIGH>
-            ;
+    col-gpios
+        = <&xiao_d 10 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 9 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 8 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 7 GPIO_ACTIVE_HIGH>
+        , <&gpio0 10 GPIO_ACTIVE_HIGH>
+        , <&gpio0 9 GPIO_ACTIVE_HIGH>
+        ;
 };
 
 &left_encoder {
