@@ -1,11 +1,18 @@
 # This file generates the GitHub Actions matrix.
 ---
 include:
- - board: seeeduino_xiao_ble
-   shield: roBa_dongle
- - board: seeeduino_xiao_ble
-   shield: roBa_R
- - board: seeeduino_xiao_ble
-   shield: roBa_L
- - board: seeeduino_xiao_ble
-   shield: settings_reset
+  - board: seeeduino_xiao_ble
+    shield: roBa_L
+    cmake-args: >-
+      -DCONFIG_ZMK_NEMU_LINK_PERIPHERAL_ID=0
+    artifact-name: roBa_L-ble-nemu-link
+  - board: seeeduino_xiao_ble
+    shield: roBa_R
+    cmake-args: >-
+      -DCONFIG_ZMK_NEMU_LINK_PERIPHERAL_ID=1
+    artifact-name: roBa_R-ble-nemu-link
+  - board: nemu-link-dongle
+    snippet: studio-rpc-usb-uart
+    artifact-name: nemu-link-dongle
+  - board: seeeduino_xiao_ble
+    shield: settings_reset
