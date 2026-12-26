@@ -2,12 +2,12 @@
 ---
 include:
   - board: xiao_ble
-    shield: roBa_L
+    shield: roBa_L rgbled_adapter
     cmake-args: >-
       -DCONFIG_ZMK_NEMU_LINK_PERIPHERAL_ID=0
     artifact-name: roBa_L-ble-nemu-link
   - board: xiao_ble
-    shield: roBa_R
+    shield: roBa_R rgbled_adapter
     cmake-args: >-
       -DCONFIG_ZMK_NEMU_LINK_PERIPHERAL_ID=1
     artifact-name: roBa_R-ble-nemu-link
